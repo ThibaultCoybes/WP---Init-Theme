@@ -6,7 +6,7 @@
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
-    <h1>Version 1</h1>
+    <h1>Version 2</h1>
     <p><?php bloginfo( 'description' ); ?></p>
 
     <?php if ( have_posts() ) : while ( have_posts() ) : the_post(); ?>
