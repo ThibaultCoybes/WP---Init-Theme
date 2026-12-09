@@ -1,6 +1,8 @@
 # {$DOMAIN} est remplacé par la variable d'environnement DOMAIN (fichier .env).
 # Caddy obtient et renouvelle tout seul le certificat HTTPS pour ce nom.
 {$DOMAIN} {
-	encode gzip
-	reverse_proxy wordpress:80
+    encode gzip
+    @xmlrpc path /xmlrpc.php
+    respond @xmlrpc 403
+    reverse_proxy wordpress:80
 }

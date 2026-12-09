@@ -48,7 +48,7 @@ jobs:
           ssh -p "$SSH_PORT" -i ~/.ssh/id_deploy \
               -o BatchMode=yes -o StrictHostKeyChecking=yes \
               "$SSH_USER@$SSH_HOST" \
-              'cd ~/wp && docker compose up -d --build -V'
+              'cd ~/wp && docker compose up -d --build -V && docker compose restart caddy'
 
       - name: Vérifier le site
         run: |
