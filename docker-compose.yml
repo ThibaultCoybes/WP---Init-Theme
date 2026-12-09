@@ -7,6 +7,8 @@ services:
       - "443:443"
     environment:
       DOMAIN: ${DOMAIN}
+      ADMIN_USER: ${ADMIN_USER}
+      ADMIN_HASH: ${ADMIN_HASH}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data        # certificats HTTPS (à conserver)
