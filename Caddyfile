@@ -1,6 +1,14 @@
 {$DOMAIN} {
     encode gzip
 
+    header {
+        -Server
+        -X-Powered-By
+        X-Content-Type-Options nosniff
+        X-Frame-Options SAMEORIGIN
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+
     @xmlrpc path /xmlrpc.php
     respond @xmlrpc 403
 
