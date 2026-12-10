@@ -12,13 +12,21 @@
     @xmlrpc path /xmlrpc.php
     respond @xmlrpc 403
 
-    @admin {
+    @admin_tailnet {
         path /wp-login.php /wp-admin/*
         not path /wp-admin/admin-ajax.php
+        remote_ip 100.64.0.0/10 fd7a:115c:a1e0::/48
     }
-    basic_auth @admin {
+    basic_auth @admin_tailnet {
         {$ADMIN_USER} {$ADMIN_HASH}
     }
+
+    @admin_public {
+        path /wp-login.php /wp-admin/*
+        not path /wp-admin/admin-ajax.php
+        not remote_ip 100.64.0.0/10 fd7a:115c:a1e0::/48
+    }
+    respond @admin_public 403
 
     reverse_proxy wordpress:80
 }
