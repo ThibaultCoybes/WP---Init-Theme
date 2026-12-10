@@ -26,3 +26,26 @@ add_action('wp_footer', function () {
     <!-- End Matomo Code -->
     <?php
 });
+
+// ---- Gribouille : charger le CSS et le JS de la landing page ----
+// À AJOUTER à la fin de functions.php (sans toucher au reste, ni au code Matomo).
+
+add_action('wp_enqueue_scripts', function () {
+    $dir = get_stylesheet_directory();
+    $uri = get_stylesheet_directory_uri();
+
+    wp_enqueue_style(
+        'gribouille',
+        $uri . '/styles.css',
+        [],
+        filemtime($dir . '/styles.css')
+    );
+
+    wp_enqueue_script(
+        'gribouille',
+        $uri . '/landing.js',
+        [],
+        filemtime($dir . '/landing.js'),
+        ['strategy' => 'defer', 'in_footer' => true]
+    );
+});
