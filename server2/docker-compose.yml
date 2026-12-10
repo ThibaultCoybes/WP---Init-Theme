@@ -17,6 +17,8 @@ services:
   matomo:
     image: matomo:5-apache
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:80"
     depends_on:
       db:
         condition: service_healthy

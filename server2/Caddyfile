@@ -1,4 +1,12 @@
 {$DOMAIN} {
     encode gzip
-    reverse_proxy matomo:80
+
+    @tracking path /matomo.js /matomo.php /piwik.js /piwik.php
+    handle @tracking {
+        reverse_proxy matomo:80
+    }
+
+    handle {
+        respond "Acces reserve" 403
+    }
 }
